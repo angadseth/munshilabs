@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Munshi Labs — Custom billing &amp; records software, Jhunjhunu</title>
+<meta name="description" content="Munshi Labs builds custom billing, GST and records software for small businesses — engineered by IIT Madras talent, delivered at your shop, priced one-time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FBF9F4;
+    --paper-deep: #F4F0E6;
+    --ink: #1A1D26;
+    --ink-soft: #52565f;
+    --red: #B3282D;
+    --red-deep: #8F1F23;
+    --rule: #E8E3D7;
+    --ledger-line: rgba(47, 76, 138, 0.10);
+    --display: "Fraunces", Georgia, serif;
+    --body: "Instrument Sans", "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", Consolas, monospace;
+    --margin-x: clamp(40px, 8vw, 96px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* ————— signature: the ledger margin rule (bahi-khata cash column) ————— */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; bottom: 0;
+    left: calc(var(--margin-x) - 18px);
+    width: 5px;
+    border-left: 1.5px solid var(--red);
+    border-right: 1.5px solid var(--red);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 5;
+  }
+  main, header, footer { padding-left: var(--margin-x); padding-right: clamp(20px, 6vw, 80px); }
+  .wrap { max-width: 1020px; }
+
+  a { color: var(--red-deep); }
+  a:focus-visible, button:focus-visible { outline: 2.5px solid var(--red); outline-offset: 3px; border-radius: 2px; }
+
+  /* ————— header ————— */
+  header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-top: 26px; padding-bottom: 26px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .mark { font-family: var(--display); font-size: 21px; font-weight: 600; letter-spacing: 0.01em; text-decoration: none; color: var(--ink); }
+  .mark .hindi { color: var(--red); font-weight: 500; margin-right: 10px; }
+  .head-cta { font-family: var(--mono); font-size: 13px; text-decoration: none; color: var(--ink-soft); }
+  .head-cta:hover { color: var(--red-deep); }
+
+  /* ————— hero ————— */
+  .hero { padding-top: clamp(64px, 11vh, 130px); padding-bottom: clamp(56px, 9vh, 110px); position: relative; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+  .eyebrow b { color: var(--red); font-weight: 500; }
+  h1 {
+    font-family: var(--display); font-weight: 500;
+    font-size: clamp(52px, 9vw, 112px);
+    line-height: 1.02; letter-spacing: -0.015em;
+    margin: 22px 0 30px;
+  }
+  h1 .accent { font-style: italic; color: var(--red); }
+  .hero p { max-width: 560px; font-size: clamp(17px, 2vw, 20px); color: var(--ink-soft); }
+  .hero-ctas { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 40px; align-items: center; }
+  .btn {
+    display: inline-block; text-decoration: none;
+    background: var(--red); color: #fff;
+    font-weight: 600; font-size: 16px;
+    padding: 15px 30px; border-radius: 999px;
+    transition: background .18s ease, transform .18s ease;
+  }
+  .btn:hover { background: var(--red-deep); transform: translateY(-1px); }
+  .btn-ghost { font-family: var(--mono); font-size: 14px; color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+  .btn-ghost:hover { color: var(--red-deep); border-color: var(--red); }
+
+  /* ————— sections ————— */
+  section { padding-top: clamp(64px, 9vh, 110px); padding-bottom: clamp(30px, 4vh, 48px); }
+  .sec-label {
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 18px;
+  }
+  h2 {
+    font-family: var(--display); font-weight: 500;
+    font-size: clamp(32px, 4.6vw, 52px); line-height: 1.1; letter-spacing: -0.01em;
+    max-width: 640px; margin-bottom: 20px;
+  }
+  .lede { max-width: 580px; color: var(--ink-soft); font-size: 18px; }
+
+  /* ————— proof ————— */
+  .shot-frame {
+    margin-top: 48px; border: 1px solid var(--rule); border-radius: 14px;
+    overflow: hidden; background: #fff;
+    box-shadow: 0 30px 70px -30px rgba(26, 29, 38, 0.28);
+  }
+  .shot-bar { display: flex; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
+  .shot-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--paper-deep); border: 1px solid var(--rule); }
+  .shot-frame img { display: block; width: 100%; height: auto; }
+  .shot-cap {
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 13px; color: var(--ink-soft); margin-top: 16px;
+  }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 56px; }
+  .stat { background: var(--paper); padding: 26px 24px; }
+  .stat b { display: block; font-family: var(--mono); font-weight: 600; font-size: clamp(24px, 3vw, 34px); color: var(--red); letter-spacing: -0.02em; }
+  .stat span { font-size: 14.5px; color: var(--ink-soft); }
+
+  /* ————— ledger entries (what we build) ————— */
+  .entries { margin-top: 26px; border-top: 1px solid var(--rule); }
+  .entry {
+    display: grid; grid-template-columns: 150px 1fr; gap: 28px;
+    padding: 34px 0; border-bottom: 1px solid var(--rule);
+    background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--ledger-line) 31px 32px);
+  }
+  .entry dt { font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); padding-top: 4px; }
+  .entry h3 { font-family: var(--display); font-weight: 500; font-size: 25px; margin-bottom: 8px; }
+  .entry p { color: var(--ink-soft); max-width: 620px; }
+
+  /* ————— process ————— */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 44px; }
+  .step .no { font-family: var(--mono); font-size: 13px; color: var(--red); letter-spacing: 0.1em; }
+  .step h3 { font-family: var(--display); font-weight: 500; font-size: 22px; margin: 10px 0 8px; }
+  .step p { font-size: 15.5px; color: var(--ink-soft); }
+
+  /* ————— pricing ————— */
+  .anchor-strip {
+    font-family: var(--mono); font-size: 14px; color: var(--ink-soft);
+    border: 1px dashed var(--red); border-radius: 10px;
+    padding: 14px 20px; margin: 34px 0 40px; max-width: 640px;
+    background: #fff;
+  }
+  .anchor-strip b { color: var(--red-deep); }
+  .plans { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 22px; align-items: stretch; }
+  .plan {
+    border: 1px solid var(--rule); border-radius: 16px; background: #fff;
+    padding: 32px 28px; display: flex; flex-direction: column; position: relative;
+  }
+  .plan.pro {
+    border: 1.5px solid var(--red);
+    box-shadow: 0 26px 60px -28px rgba(179, 40, 45, 0.35);
+    background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(47,76,138,0.05) 31px 32px);
+  }
+  .plan h3 { font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+  .plan.pro h3 { color: var(--red); }
+  .price { font-family: var(--mono); font-weight: 600; font-size: clamp(30px, 3.4vw, 40px); letter-spacing: -0.02em; margin: 14px 0 2px; }
+  .price small { font-size: 13px; font-weight: 400; color: var(--ink-soft); letter-spacing: 0; }
+  .plan .for { font-size: 14px; color: var(--ink-soft); margin-bottom: 20px; min-height: 42px; }
+  .plan ul { list-style: none; margin-bottom: 26px; flex: 1; }
+  .plan li { font-size: 14.5px; padding: 7.5px 0 7.5px 24px; position: relative; border-bottom: 1px solid #f2eee5; }
+  .plan li::before { content: "✓"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+  .plan li.dim { color: #b6b2a8; }
+  .plan li.dim::before { content: "—"; color: #d8d3c6; }
+  .plan .btn, .plan .btn-o {
+    text-align: center; border-radius: 10px; padding: 13px 0; font-size: 15px;
+  }
+  .btn-o { display: block; text-decoration: none; border: 1.5px solid var(--ink); color: var(--ink); font-weight: 600; transition: all .18s; }
+  .btn-o:hover { border-color: var(--red-deep); color: var(--red-deep); }
+  .stamp {
+    position: absolute; top: -22px; right: 18px; transform: rotate(-9deg);
+    font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+    color: var(--red-deep); border: 2px solid var(--red-deep); border-radius: 6px;
+    padding: 6px 10px; background: var(--paper);
+    box-shadow: inset 0 0 8px rgba(179,40,45,0.12);
+  }
+  .care {
+    margin-top: 34px; font-size: 15px; color: var(--ink-soft); max-width: 640px;
+  }
+  .care b { color: var(--ink); }
+  .guarantee {
+    margin-top: 26px; font-family: var(--display); font-style: italic; font-size: 21px;
+    color: var(--red-deep); max-width: 560px; line-height: 1.4;
+  }
+
+  /* ————— faq ————— */
+  .faq { margin-top: 20px; border-top: 1px solid var(--rule); max-width: 760px; }
+  .faq details { border-bottom: 1px solid var(--rule); }
+  .faq summary {
+    cursor: pointer; list-style: none; padding: 20px 30px 20px 0;
+    font-weight: 600; font-size: 17px; position: relative;
+  }
+  .faq summary::after { content: "+"; position: absolute; right: 4px; top: 18px; font-family: var(--mono); color: var(--red); font-size: 20px; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq details p { padding: 0 0 22px; color: var(--ink-soft); max-width: 640px; }
+
+  /* ————— contact ————— */
+  .contact { padding-bottom: clamp(70px, 10vh, 120px); }
+  .contact h2 { max-width: 720px; }
+  .contact-row { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-top: 36px; }
+  .contact-note { font-family: var(--mono); font-size: 13.5px; color: var(--ink-soft); }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 30px; padding-bottom: 44px;
+    display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    font-size: 13.5px; color: var(--ink-soft);
+  }
+  footer a { color: var(--ink-soft); }
+
+  /* reveal on scroll */
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rv { opacity: 1; transform: none; transition: none; }
+  }
+
+  @media (max-width: 860px) {
+    :root { --margin-x: 34px; }
+    body::before { left: 15px; }
+    .stats, .steps, .plans { grid-template-columns: 1fr; }
+    .plan.pro { order: -1; }
+    .entry { grid-template-columns: 1fr; gap: 8px; }
+    header { flex-wrap: wrap; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="mark" href="#"><span class="hindi">मुंशी</span>MUNSHI LABS</a>
+  <a class="head-cta" href="#contact">Book a free demo →</a>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">Software studio · Jhunjhunu <b>×</b> IIT Madras</p>
+    <h1>Hisaab,<br><span class="accent">handled.</span></h1>
+    <p>We build custom billing and records software for businesses that still run
+    on bill books and Excel — engineered with IIT Madras talent, installed at your
+    shop, priced one-time. Your format. Your computer. Your data.</p>
+    <div class="hero-ctas">
+      <a class="btn" href="#contact">Book a free demo</a>
+      <a class="btn-ghost" href="#work">See it running in a real business ↓</a>
+    </div>
+  </section>
+
+  <section id="work" class="wrap">
+    <p class="sec-label rv">Proof, not promises</p>
+    <h2 class="rv">Live in production at a Jhunjhunu business.</h2>
+    <p class="lede rv">YouthClub Securities Services bills its clients on staff attendance.
+    Their software turns a month of attendance into finished, GST-correct invoices —
+    with a dashboard the owner actually reads.</p>
+    <figure class="shot-frame rv">
+      <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <img src="assets/youthclub-dashboard.png" alt="YouthClub Billing dashboard — revenue charts, payment dues, recent invoices" loading="lazy">
+    </figure>
+    <figcaption class="shot-cap rv">
+      <span>YouthClub Billing · attendance-based GST invoicing · desktop + web</span>
+      <a href="https://angadseth.github.io/youthclub-billing/" target="_blank" rel="noopener">Open the live software →</a>
+    </figcaption>
+    <div class="stats rv">
+      <div class="stat"><b>60 sec</b><span>from attendance entered to a finished, printable GST invoice</span></div>
+      <div class="stat"><b>₹0.00</b><span>calculation error — the billing engine is machine-tested to the paisa</span></div>
+      <div class="stat"><b>2 weeks</b><span>from first sit-down to software running in the shop</span></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="sec-label rv">What we build</p>
+    <h2 class="rv">Software that fits your dhandha — not the other way around.</h2>
+    <dl class="entries">
+      <div class="entry rv">
+        <dt>Billing</dt>
+        <dd>
+          <h3>Your exact bill, minus the mistakes</h3>
+          <p>A pixel-faithful replica of your own invoice format — logo, columns,
+          GST lines, amount in words. Print it, save it as PDF, or send it on
+          WhatsApp. Every calculation tested to the paisa.</p>
+        </dd>
+      </div>
+      <div class="entry rv">
+        <dt>Records</dt>
+        <dd>
+          <h3>Every rupee, accounted for</h3>
+          <p>Who paid, who owes, how this year compares to last — on one dashboard.
+          A one-click GST summary in Excel keeps your CA happy at filing time.</p>
+        </dd>
+      </div>
+      <div class="entry rv">
+        <dt>Automation</dt>
+        <dd>
+          <h3>The boring parts, automatic</h3>
+          <p>Attendance-based amounts, bulk monthly billing for every client in one
+          sitting, invoice numbering that never repeats. The work of two days,
+          done before your chai gets cold.</p>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <p class="sec-label rv">How it works</p>
+    <h2 class="rv">Three steps. Two weeks. Zero jargon.</h2>
+    <div class="steps">
+      <div class="step rv">
+        <span class="no">STEP 1</span>
+        <h3>We sit with you</h3>
+        <p>At your shop, with your bill book and your Excel. We study exactly how
+        your billing works — every column, every rate, every exception.</p>
+      </div>
+      <div class="step rv">
+        <span class="no">STEP 2</span>
+        <h3>We build it</h3>
+        <p>Your software takes shape in two weeks. You see progress on WhatsApp;
+        nothing is a surprise on delivery day.</p>
+      </div>
+      <div class="step rv">
+        <span class="no">STEP 3</span>
+        <h3>You run it</h3>
+        <p>We install it on your computer, train you and your staff in Hindi, and
+        stay one WhatsApp message away for a full year — free.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="wrap">
+    <p class="sec-label rv">Pricing</p>
+    <h2 class="rv">One-time. You own it forever.</h2>
+    <p class="anchor-strip rv">For reference: custom software firms in India quote
+    <b>₹2,00,000 – ₹5,00,000</b> for this class of work — plus yearly fees.
+    We productized our process so a Jhunjhunu business can own the same quality.</p>
+
+    <div class="plans">
+      <div class="plan rv">
+        <h3>Essential</h3>
+        <div class="price">₹15,000 <small>one-time</small></div>
+        <p class="for">For a business that only needs clean, correct bills.</p>
+        <ul>
+          <li>Your exact invoice format, pixel-matched</li>
+          <li>GST engine, tested to the paisa</li>
+          <li>Print, PDF &amp; WhatsApp share</li>
+          <li>1 computer</li>
+          <li>3 months support</li>
+          <li class="dim">Dashboard &amp; dues register</li>
+          <li class="dim">Attendance / bulk automation</li>
+          <li class="dim">In-person training</li>
+        </ul>
+        <a class="btn-o" href="#contact">Start with Essential</a>
+      </div>
+
+      <div class="plan pro rv">
+        <span class="stamp">MOST CHOSEN</span>
+        <h3>Professional</h3>
+        <div class="price">₹25,000 <small>one-time</small></div>
+        <p class="for">For a business that runs on records — billing, dues and GST in one place.</p>
+        <ul>
+          <li>Everything in Essential</li>
+          <li>Attendance-based automatic billing</li>
+          <li>Business dashboard — revenue, dues, trends</li>
+          <li>Payment-due register (who owes what)</li>
+          <li>One-click GST summary for your CA</li>
+          <li>Bulk billing — all clients in one sitting</li>
+          <li>Computer + phone, branded launch screen</li>
+          <li>In-person training in Hindi, at your shop</li>
+          <li><b>1 year support free</b></li>
+        </ul>
+        <a class="btn" href="#contact">Book a free demo</a>
+      </div>
+
+      <div class="plan rv">
+        <h3>Premier</h3>
+        <div class="price">₹45,000 <small>one-time</small></div>
+        <p class="for">For a business ready to look as big as it runs.</p>
+        <ul>
+          <li>Everything in Professional</li>
+          <li>A second custom module — salary register, quotations, agreements…</li>
+          <li>2 computers + phone</li>
+          <li>Branding kit — letterhead, visiting card, bill-book design</li>
+          <li>Priority same-day support</li>
+          <li>Quarterly on-site visit</li>
+          <li><b>2 years support free</b></li>
+        </ul>
+        <a class="btn-o" href="#contact">Talk about Premier</a>
+      </div>
+    </div>
+
+    <p class="care rv"><b>After your free year:</b> the optional Care Plan is ₹5,000/year —
+    WhatsApp support, updates and GST-rule changes. No pressure: your software keeps
+    working either way, and your data stays in your own computer.</p>
+
+    <p class="guarantee rv">“Pay 50% to start. The rest only after your first real
+    bills run in your shop.”</p>
+  </section>
+
+  <section class="wrap">
+    <p class="sec-label rv">Fair questions</p>
+    <h2 class="rv">Asked by every smart owner.</h2>
+    <div class="faq rv">
+      <details>
+        <summary>Why not a free app like Vyapar or KhataBook?</summary>
+        <p>Free apps rent you their format on their cloud, with a subscription that
+        never ends and templates that never quite match your bill book. We build
+        software that is yours: your exact format, one-time price, data in your own
+        computer. After year three, ours is the cheaper one — and it was the better
+        one from day one.</p>
+      </details>
+      <details>
+        <summary>What happens if something breaks after you leave?</summary>
+        <p>Your first year of support is free — one WhatsApp message and we fix it.
+        After that, the Care Plan (₹5,000/year) keeps you covered. And because the
+        software and data live on your computer, it keeps working even if you never
+        speak to us again.</p>
+      </details>
+      <details>
+        <summary>Have you actually done this before?</summary>
+        <p>Yes — see the live product above, running at YouthClub Securities
+        Services in Jhunjhunu. We'll happily demo it on our laptop at your shop,
+        with your numbers. Software dekh lo, baatein nahi.</p>
+      </details>
+      <details>
+        <summary>Is my data safe?</summary>
+        <p>Safer than a cloud app. Everything is saved in a normal folder on your
+        own computer — you can see it, copy it and back it up like any file. Nothing
+        goes to our servers, because we don't have any.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap contact">
+    <p class="sec-label rv">Next step</p>
+    <h2 class="rv">One free demo. At your shop.<br>Bring your bill book.</h2>
+    <p class="lede rv">Thirty minutes. We show you real software running with numbers
+    like yours, and tell you exactly what yours would cost. No obligation, no jargon.</p>
+    <div class="contact-row rv">
+      <a class="btn" href="mailto:24f2004141@ds.study.iitm.ac.in?subject=Demo%20request%20—%20Munshi%20Labs">Book a free demo</a>
+      <span class="contact-note">Jhunjhunu, Rajasthan · replies within a day</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span><span style="color:var(--red)">मुंशी</span> MUNSHI LABS — modern software for traditional business</span>
+  <span>Angad Jangir · IIT Madras · <a href="https://angadseth.github.io/youthclub-billing/" target="_blank" rel="noopener">Our latest work</a></span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } })
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
